@@ -49,11 +49,19 @@ export default function Independent() {
 
   return (
     <>
+      <div className="page-head">
+        <p className="eyebrow">Trust nothing</p>
+        <h1>Independent check</h1>
+        <p className="lede">
+          Hash your file inside your browser and read the blockchain directly from the RPC node you choose. The Vouch
+          server is never involved.
+        </p>
+      </div>
+
       <section className="card">
-        <h2>Independent check</h2>
+        <h2>Set the source of truth</h2>
         <p className="muted">
-          This page hashes your file inside your browser and reads the blockchain directly from the RPC node you choose.
-          It does not send your file, or the result, to the Vouch server.
+          Enter an RPC URL and contract address yourself for a fully independent check.
         </p>
         <div className="banner ok-bg">
           For a fully independent check, type the RPC URL and contract address yourself (for example from the block explorer)
@@ -80,8 +88,9 @@ export default function Independent() {
           {out.results.map((r, i) => {
             const rec = r.history[0];
             return (
-              <section key={i} className={`card result ${rec ? "ok-bg" : "warn-bg"}`}>
-                <h2>{rec ? "REGISTERED" : "NO RECORD"}: {r.name}</h2>
+              <section key={i} className={`result ${rec ? "ok-bg" : "warn-bg"}`} role="status">
+                <h2>{rec ? "REGISTERED" : "NO RECORD"}</h2>
+                <p className="result-file">{r.name}</p>
                 <p>{rec
                   ? "These exact bytes were registered on the blockchain at the time below."
                   : "No record for this exact content. It was never registered, or it has changed by even one bit."}</p>

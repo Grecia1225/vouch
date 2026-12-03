@@ -40,11 +40,18 @@ export default function Analyzer() {
 
   return (
     <>
+      <div className="page-head">
+        <p className="eyebrow">Metadata</p>
+        <h1>Metadata analyser</h1>
+        <p className="lede">
+          Inspect who created a file, with what software, and when. Everything is analysed in memory and never stored.
+        </p>
+      </div>
+
       <section className="card">
-        <h2>Metadata Analyser</h2>
+        <h2>Analyse files</h2>
         <p className="muted">
-          Inspect who created a file, with what software, and when. Works with PDF, Word, Excel, PowerPoint, images and audio.
-          Add files, take a photo, record your voice or paste a link. Everything is analysed in memory and not stored.
+          Works with PDF, Word, Excel, PowerPoint, images and audio. Add files, take a photo, record your voice or paste a link.
         </p>
         <InputPicker items={items} setItems={setItems} />
         <div className="row top-gap">

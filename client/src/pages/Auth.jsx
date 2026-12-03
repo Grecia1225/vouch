@@ -27,14 +27,39 @@ export default function Auth({ mode, onAuth }) {
   };
 
   return (
-    <section className="card narrow">
-      <h2>{isRegister ? "Create your account" : "Welcome back"}</h2>
-      {isRegister && <input placeholder="Full name" value={form.name} onChange={set("name")} />}
-      <input placeholder="Email" type="email" value={form.email} onChange={set("email")} />
-      <input placeholder="Password (min 8 characters)" type="password" value={form.password} onChange={set("password")}
-        onKeyDown={(e) => e.key === "Enter" && submit()} />
+    <section className="card narrow auth-card">
+      <p className="eyebrow">{isRegister ? "Create account" : "Welcome back"}</p>
+      <h1>{isRegister ? "Start proving." : "Log in to Vouch."}</h1>
+      <p className="lede">
+        {isRegister
+          ? "Create an account to notarize documents and manage your registry."
+          : "Log in to notarize documents and manage your registry."}
+      </p>
+      {isRegister && (
+        <label className="block">
+          Full name
+          <input placeholder="Jane Cooper" autoComplete="name" value={form.name} onChange={set("name")} />
+        </label>
+      )}
+      <label className="block">
+        Email
+        <input placeholder="you@example.com" type="email" autoComplete="email" value={form.email} onChange={set("email")} />
+      </label>
+      <label className="block">
+        Password
+        <input
+          placeholder={isRegister ? "At least 8 characters" : "Your password"}
+          type="password"
+          autoComplete={isRegister ? "new-password" : "current-password"}
+          value={form.password}
+          onChange={set("password")}
+          onKeyDown={(e) => e.key === "Enter" && submit()}
+        />
+      </label>
       {error && <p className="error">{error}</p>}
-      <button className="btn" disabled={busy} onClick={submit}>{busy ? "Please wait..." : isRegister ? "Sign up" : "Log in"}</button>
+      <button className="btn" disabled={busy} onClick={submit}>
+        {busy ? "Please wait…" : isRegister ? "Create account" : "Log in"}
+      </button>
       <p className="muted">
         {isRegister ? <>Already registered? <Link to="/login">Log in</Link></> : <>New here? <Link to="/register">Create an account</Link></>}
       </p>

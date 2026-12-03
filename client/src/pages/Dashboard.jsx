@@ -75,10 +75,32 @@ export default function Dashboard() {
     try { setMeta(await getJson(`/docs/${id}/metadata`)); } catch (e) { setMsg({ type: "error", text: e.message }); }
   };
 
+  const totalVersions = docs.reduce((n, d) => n + (d.version || 1), 0);
+  const activeShares = docs.filter((d) => {
+    const s = d.share || {};
+    return s.token && !s.revoked && (!s.expiresAt || new Date(s.expiresAt) > new Date());
+  }).length;
+
   return (
     <>
+      <div className="page-head">
+        <p className="eyebrow">Registry</p>
+        <h1>Your notarized documents</h1>
+        <p className="lede">
+          Every record is anchored on the blockchain. Only the SHA-256 fingerprint is public; the document itself
+          stays private.
+        </p>
+      </div>
+
+      <section className="strip" aria-label="Registry summary">
+        <div><strong>{docs.length}</strong><span>Documents notarized</span></div>
+        <div><strong>{totalVersions}</strong><span>Total versions</span></div>
+        <div><strong>{activeShares}</strong><span>Active share links</span></div>
+        <div><strong>{docs.length ? "On-chain" : "Ready"}</strong><span>Proof status</span></div>
+      </section>
+
       <section className="card">
-        <h2>Notarize</h2>
+        <h2>Notarize a document</h2>
         <p className="muted">Add one or many items: files, a live photo, a voice recording or a link. Only each item's fingerprint goes on the blockchain.</p>
         <InputPicker items={items} setItems={setItems} />
         <div className="row top-gap">
@@ -105,9 +127,15 @@ export default function Dashboard() {
       </section>
 
       <section className="card">
-        <h2>My documents</h2>
+        <div className="section-head">
+          <h2>All records</h2>
+          <p className="muted">{docs.length} record{docs.length === 1 ? "" : "s"}</p>
+        </div>
         {docs.length === 0 ? (
-          <p className="muted">Nothing notarized yet.</p>
+          <div className="empty">
+            <strong>No records yet</strong>
+            <p>Add a file above to create your first proof.</p>
+          </div>
         ) : (
           <div className="scroll">
             <table>
@@ -117,21 +145,23 @@ export default function Dashboard() {
               <tbody>
                 {docs.map((d) => (
                   <tr key={d._id}>
-                    <td>{d.filename}</td>
+                    <td><b>{d.filename}</b></td>
                     <td>v{d.version || 1}</td>
                     <td>{d.capture && d.capture.source ? d.capture.source : "file"}{d.capture && d.capture.location ? " + location" : ""}</td>
                     <td><code title={d.hash}>{short(d.hash)}</code></td>
                     <td>{new Date(d.notarizedAt).toUTCString().slice(5, 25)}</td>
                     <td>{txLink(d.txHash)}</td>
-                    <td className="actions">
-                      <button className="btn small" onClick={() => openBlob(`/docs/${d._id}/certificate`)}>Certificate</button>
-                      <button className="btn small outline" onClick={() => openBlob(`/docs/${d._id}/download`, d.filename, true)}>Download</button>
-                      <button className="btn small outline" onClick={() => showMeta(d._id)}>Metadata</button>
-                      <button className="btn small outline" onClick={() => setShareFor(d._id)}>Share</button>
-                      <label className="btn small outline">
-                        New version
-                        <input type="file" hidden onChange={(e) => { newVersion(d._id, e.target.files[0]); e.target.value = ""; }} />
-                      </label>
+                    <td>
+                      <div className="actions">
+                        <button className="btn small" onClick={() => openBlob(`/docs/${d._id}/certificate`)}>Certificate</button>
+                        <button className="btn small outline" onClick={() => openBlob(`/docs/${d._id}/download`, d.filename, true)}>Download</button>
+                        <button className="btn small outline" onClick={() => showMeta(d._id)}>Metadata</button>
+                        <button className="btn small outline" onClick={() => setShareFor(d._id)}>Share</button>
+                        <label className="btn small outline">
+                          New version
+                          <input type="file" hidden onChange={(e) => { newVersion(d._id, e.target.files[0]); e.target.value = ""; }} />
+                        </label>
+                      </div>
                     </td>
                   </tr>
                 ))}

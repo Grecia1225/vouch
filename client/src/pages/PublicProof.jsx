@@ -31,18 +31,29 @@ export default function PublicProof() {
   };
 
   if (invalid) return (
-    <section className="card narrow">
-      <h2>Link not valid</h2>
+    <section className="card narrow auth-card">
+      <p className="eyebrow">Proof link</p>
+      <h1>Link not valid</h1>
       <p className="muted">This link is not valid or has expired. Ask the document owner for a new one.</p>
-      <Link to="/verify">Verify a document another way</Link>
+      <Link to="/verify" className="btn outline">Verify a document another way</Link>
     </section>
   );
-  if (!info) return <p className="muted">Loading...</p>;
+  if (!info) return <p className="muted">Loading proof…</p>;
 
   return (
     <>
-      <section className="card result ok-bg">
-        <h2>REGISTERED DOCUMENT</h2>
+      <div className="page-head">
+        <p className="eyebrow">Public proof</p>
+        <h1>Check a notarized document</h1>
+        <p className="lede">
+          This page only shows what the owner chose to reveal. Your copy is checked against the registered fingerprint,
+          not stored.
+        </p>
+      </div>
+
+      <section className="result ok-bg" role="status">
+        <h2>REGISTERED</h2>
+        <p className="result-file">{info.filename || "Shared document"}</p>
         <p>This document was registered on a blockchain on {when(info.registeredAt)}.</p>
         <dl>
           {info.filename && (<><dt>Document</dt><dd>{info.filename}</dd></>)}
@@ -66,8 +77,8 @@ export default function PublicProof() {
       <section className="card">
         <h2>Is your copy the same?</h2>
         <p className="muted">
-          Add your copy of the document: upload it, photograph it, or paste a link. We compare it with the registered one.
-          Your file is not stored.
+          Add your copy of the document: upload it, photograph it, or paste a link. We compare it with the registered
+          one. Your file is not stored.
         </p>
         <InputPicker items={items} setItems={setItems} tabs={["files", "camera", "link"]} />
         <div className="row top-gap">
@@ -95,8 +106,9 @@ function Verdict({ r }) {
     ERROR: ["bad-bg", "COULD NOT CHECK", r.error],
   }[r.status] || ["warn-bg", "UNKNOWN", ""];
   return (
-    <section className={`card result ${v[0]}`}>
-      <h2>{v[1]}: {r.name}</h2>
+    <section className={`result ${v[0]}`} role="status">
+      <h2>{v[1]}</h2>
+      <p className="result-file">{r.name}</p>
       <p>{v[2]}</p>
     </section>
   );

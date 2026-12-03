@@ -46,10 +46,18 @@ export default function Verify() {
 
   return (
     <>
+      <div className="page-head">
+        <p className="eyebrow">Verification</p>
+        <h1>Verify a document</h1>
+        <p className="lede">
+          Upload a file and Vouch re-computes its SHA-256, then compares it with the blockchain. Nothing is stored.
+        </p>
+      </div>
+
       <section className="card">
-        <h2>Verify documents</h2>
+        <h2>Start a check</h2>
         <p className="muted">
-          Add the file(s) to check: upload, camera, voice or a link. Vouch re-computes each SHA-256 and compares it with the blockchain. Nothing is stored. Prefer not to trust our server? <Link to="/independent">Check independently</Link>.
+          Add the file(s) to check: upload, camera, voice or a link. Prefer not to trust our server? <Link to="/independent">Check independently</Link>.
         </p>
 
         <div className="row">
@@ -100,8 +108,9 @@ function Result({ r }) {
   }[r.status];
 
   return (
-    <section className={`card result ${view.cls}`}>
-      <h2>{view.title}: {r.name}</h2>
+    <section className={`result ${view.cls}`} role="status">
+      <h2>{view.title}</h2>
+      <p className="result-file">{r.name}</p>
       <p>{view.text}</p>
       {r.hash && (
         <details>
