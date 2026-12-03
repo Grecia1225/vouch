@@ -129,56 +129,90 @@ export default function App() {
 
 function Home({ user }) {
   const steps = [
-    ["01", "Upload", "Add a contract, certificate, photo or voice note. Your file stays private."],
-    ["02", "Fingerprint", "Vouch computes a SHA-256 hash in the browser. One changed bit breaks the match."],
-    ["03", "Anchor", "A smart contract records the fingerprint and blockchain timestamp."],
-    ["04", "Prove", "Share a QR certificate. Anyone can verify the file in seconds, without an account."],
+    ["01", "Upload", "Add a contract, certificate, photo, or voice note. Your file stays private."],
+    ["02", "Fingerprint", "We compute a SHA-256 hash in your browser. One changed bit breaks the match."],
+    ["03", "Anchor", "A smart contract records the fingerprint and blockchain timestamp, publicly."],
+    ["04", "Prove", "Share a QR certificate. Anyone verifies it in seconds, without an account."],
   ];
 
   return (
     <>
-      <section className="hero">
-        <div>
-          <p className="eyebrow">Blockchain-anchored proof</p>
-          <h1>Prove a document existed, exactly as it is.</h1>
-          <p className="lede">
-            Vouch fingerprints your file with SHA-256, anchors the fingerprint on a blockchain, and gives you a
-            QR-coded proof certificate anyone can verify in seconds. Your file never goes on-chain.
+      <section className="hero hero--staged">
+        <div className="hero-bg" aria-hidden="true">
+          <span className="hero-blob hero-blob--a" />
+          <span className="hero-blob hero-blob--b" />
+          <span className="hero-grid" />
+        </div>
+        <div className="hero-content">
+          <p className="eyebrow hero-eyebrow">Blockchain-anchored proof</p>
+          <h1>Proof that<br /><em>holds up.</em></h1>
+          <p className="lede hero-lede">
+            Fingerprint any file with SHA-256, anchor it on-chain, and hand over a QR certificate
+            anyone can verify in seconds. Your document never leaves your control.
           </p>
           <div className="hero-actions">
-            <Link className="btn" to={user ? "/dashboard" : "/register"}>Notarize a document</Link>
-            <Link className="btn outline" to="/verify">Verify a document</Link>
+            <Link className="btn btn-hero" to={user ? "/dashboard" : "/register"}>
+              Notarize a document
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="btn outline btn-hero-outline" to="/verify">Verify a file</Link>
           </div>
-          <p className="hero-note">Free to try locally. No account needed to verify a shared proof.</p>
+          <div className="hero-meta">
+            <span className="hero-meta-item">No file stored</span>
+            <span className="hero-meta-dot" aria-hidden="true" />
+            <span className="hero-meta-item">Verify without login</span>
+            <span className="hero-meta-dot" aria-hidden="true" />
+            <span className="hero-meta-item">Hash-only public record</span>
+          </div>
         </div>
 
-        <aside className="proof-card" aria-label="What a Vouch record contains">
-          <div className="proof-top">
-            <p className="eyebrow">Vouch record</p>
-            <span className="proof-badge">Hash only</span>
+        <aside className="proof-panel" aria-label="Example Vouch record">
+          <div className="proof-panel-head">
+            <div>
+              <p className="proof-panel-label">Vouch record</p>
+              <p className="proof-panel-title">Proof of existence</p>
+            </div>
+            <span className="proof-panel-chip">Verified</span>
           </div>
-          <div className="proof-line"><span>Fingerprint</span><b className="mono">SHA-256</b></div>
-          <div className="proof-line"><span>Anchored</span><b>Blockchain timestamp</b></div>
-          <div className="proof-line"><span>Visibility</span><b>File stays private</b></div>
-          <div className="proof-line"><span>Verification</span><b>QR certificate</b></div>
-          <p className="small">
-            The public registry stores a fingerprint, never the document itself. Only its owner chooses what to reveal.
-          </p>
+          <div className="proof-panel-body">
+            <div className="proof-field">
+              <span className="proof-field-label">Fingerprint</span>
+              <span className="proof-field-value mono">SHA-256 · 64 hex</span>
+            </div>
+            <div className="proof-field">
+              <span className="proof-field-label">Anchored</span>
+              <span className="proof-field-value">Public blockchain timestamp</span>
+            </div>
+            <div className="proof-field">
+              <span className="proof-field-label">Your file</span>
+              <span className="proof-field-value">Never on-chain or public</span>
+            </div>
+            <div className="proof-field proof-field--last">
+              <span className="proof-field-label">Share</span>
+              <span className="proof-field-value">QR certificate or link</span>
+            </div>
+          </div>
+          <div className="proof-panel-foot">
+            <span className="proof-panel-note">Only the owner decides what details to reveal.</span>
+          </div>
         </aside>
       </section>
 
-      <section className="strip" aria-label="What Vouch guarantees">
-        <div><strong>Private</strong><span>Your file never leaves your control.</span></div>
-        <div><strong>Exact</strong><span>A single changed bit fails verification.</span></div>
-        <div><strong>Anchored</strong><span>A public timestamp anyone can read.</span></div>
-        <div><strong>Portable</strong><span>Share a QR certificate in seconds.</span></div>
+      <section className="trust-strip" aria-label="Key guarantees">
+        <div className="trust-item"><span className="trust-num">01</span><div><strong>Private</strong><p>Your file never leaves your device.</p></div></div>
+        <div className="trust-item"><span className="trust-num">02</span><div><strong>Exact</strong><p>One changed bit fails verification.</p></div></div>
+        <div className="trust-item"><span className="trust-num">03</span><div><strong>Anchored</strong><p>A public, time-stamped fingerprint.</p></div></div>
+        <div className="trust-item"><span className="trust-num">04</span><div><strong>Portable</strong><p>Verify with a QR scan, no login.</p></div></div>
       </section>
 
-      <div className="section-head">
-        <h2>How it works</h2>
-        <p className="muted">Four steps from file to proof.</p>
+      <div className="section-head section-head--home">
+        <div>
+          <p className="eyebrow">How it works</p>
+          <h2>Four steps to a proof you can share.</h2>
+        </div>
+        <p className="muted section-head-note">Built for contracts, certificates, evidence photos, and voice notes.</p>
       </div>
-      <section className="steps">
+      <section className="steps steps--home">
         {steps.map(([n, title, description]) => (
           <div className="step" key={n}>
             <div className="num">{n}</div>
@@ -189,8 +223,8 @@ function Home({ user }) {
       </section>
 
       <p className="disclaimer">
-        Vouch provides tamper-evident proof of existence and integrity. It is not by itself a statutory notarial act,
-        and it does not prove who wrote a document or that its contents are true.
+        Vouch provides tamper-evident proof of existence and integrity. It is not a statutory notarial act,
+        and it does not prove authorship or that content is true.
       </p>
     </>
   );
