@@ -31,6 +31,7 @@ export default function App() {
   const [theme, setTheme] = useState(initialTheme);
   const navigate = useNavigate();
   const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useEffect(() => { getJson("/config").then(setCfg).catch(() => {}); }, []);
 
@@ -51,10 +52,10 @@ export default function App() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${isHome ? "site-header--home" : ""}`}>
         <div className="wrap">
           <div className="masthead">
-            <Link to="/" className="wordmark">Vouch<span>.</span></Link>
+            <Link to="/" className="wordmark">VOUCH</Link>
             <div className="chain-status">
               {cfg && cfg.contract ? (
                 <>
@@ -103,7 +104,7 @@ export default function App() {
         </div>
       </header>
 
-      <main>
+      <main className={isHome ? "home-main" : ""}>
         <Routes>
           <Route path="/" element={<Home user={user} />} />
           <Route path="/login" element={<Auth mode="login" onAuth={setUser} />} />
@@ -119,7 +120,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="wrap">
-          <span className="wordmark">Vouch<span>.</span></span>
+          <span className="wordmark">VOUCH</span>
           <span>Tamper-evident proof of existence. Not legal advice.</span>
         </div>
       </footer>
@@ -137,65 +138,34 @@ function Home({ user }) {
 
   return (
     <>
-      <section className="hero hero--staged">
-        <div className="hero-bg" aria-hidden="true">
-          <span className="hero-blob hero-blob--a" />
-          <span className="hero-blob hero-blob--b" />
-          <span className="hero-grid" />
+      <section className="hero hero--centered">
+        <div className="hero-glow" aria-hidden="true">
+          <span className="hero-orb hero-orb--warm" />
+          <span className="hero-orb hero-orb--soft" />
         </div>
-        <div className="hero-content">
-          <p className="eyebrow hero-eyebrow">Blockchain-anchored proof</p>
-          <h1>Proof that<br /><em>holds up.</em></h1>
-          <p className="lede hero-lede">
-            Fingerprint any file with SHA-256, anchor it on-chain, and hand over a QR certificate
-            anyone can verify in seconds. Your document never leaves your control.
+        <div className="hero-inner">
+          <p className="hero-kicker">Blockchain-anchored proof</p>
+          <h1 className="hero-brand">VOUCH</h1>
+          <p className="hero-statement">
+            Prove a document existed,
+            <span className="hero-statement-em"> exactly as it is.</span>
+          </p>
+          <p className="hero-lede">
+            Fingerprint any file with SHA-256, anchor it on-chain, and share a QR certificate
+            anyone can verify in seconds. Your file never leaves your control.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-hero" to={user ? "/dashboard" : "/register"}>
               Notarize a document
-              <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
             <Link className="btn outline btn-hero-outline" to="/verify">Verify a file</Link>
           </div>
-          <div className="hero-meta">
-            <span className="hero-meta-item">No file stored</span>
-            <span className="hero-meta-dot" aria-hidden="true" />
-            <span className="hero-meta-item">Verify without login</span>
-            <span className="hero-meta-dot" aria-hidden="true" />
-            <span className="hero-meta-item">Hash-only public record</span>
-          </div>
+          <ul className="hero-points" aria-label="Key points">
+            <li>Private file</li>
+            <li>Public proof</li>
+            <li>No account to verify</li>
+          </ul>
         </div>
-
-        <aside className="proof-panel" aria-label="Example Vouch record">
-          <div className="proof-panel-head">
-            <div>
-              <p className="proof-panel-label">Vouch record</p>
-              <p className="proof-panel-title">Proof of existence</p>
-            </div>
-            <span className="proof-panel-chip">Verified</span>
-          </div>
-          <div className="proof-panel-body">
-            <div className="proof-field">
-              <span className="proof-field-label">Fingerprint</span>
-              <span className="proof-field-value mono">SHA-256 · 64 hex</span>
-            </div>
-            <div className="proof-field">
-              <span className="proof-field-label">Anchored</span>
-              <span className="proof-field-value">Public blockchain timestamp</span>
-            </div>
-            <div className="proof-field">
-              <span className="proof-field-label">Your file</span>
-              <span className="proof-field-value">Never on-chain or public</span>
-            </div>
-            <div className="proof-field proof-field--last">
-              <span className="proof-field-label">Share</span>
-              <span className="proof-field-value">QR certificate or link</span>
-            </div>
-          </div>
-          <div className="proof-panel-foot">
-            <span className="proof-panel-note">Only the owner decides what details to reveal.</span>
-          </div>
-        </aside>
       </section>
 
       <section className="trust-strip" aria-label="Key guarantees">
